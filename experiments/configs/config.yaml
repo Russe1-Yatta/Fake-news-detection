@@ -1,0 +1,53 @@
+# experiments/configs/config.yaml
+# All hyperparameters for the Fake News Detection project.
+# Change values here — train.py reads this file automatically.
+
+seed: 42
+
+data:
+  path: "data/WELFake_Dataset.csv"
+  val_size: 0.10
+  test_size: 0.10
+  tfidf_max_features: 10000
+  max_seq_len: 256
+  batch_size: 16
+
+text_cnn:
+  embed_dim: 128
+  num_filters: 100
+  kernel_sizes: [2, 3, 4]
+  dropout: 0.5
+  lr: 0.001
+  epochs: 10
+  weight_decay: 0.0001
+
+distilbert:
+  pretrained_name: "distilbert-base-uncased"
+  num_classes: 2
+  dropout: 0.3
+  freeze_layers: 0        # 0 = fine-tune all layers
+  lr: 0.00002
+  epochs: 3
+  weight_decay: 0.01
+
+rl_agent:
+  n_states: 10            # confidence buckets
+  n_actions: 3            # lower / keep / raise
+  lr: 0.1
+  gamma: 0.9
+  epsilon: 1.0
+  eps_decay: 0.995
+  eps_min: 0.05
+  episodes: 300
+  fp_cost: 2.0            # false-positive penalty weight
+  fn_cost: 1.0            # false-negative penalty weight
+
+ablations:
+  cnn_kernels:
+    - [2, 3]
+    - [2, 3, 4]           # default
+    - [3, 4, 5]
+  bert_freeze:
+    - 0                   # all layers trainable
+    - 2                   # first 2 layers frozen
+    - 4                   # first 4 layers frozen
